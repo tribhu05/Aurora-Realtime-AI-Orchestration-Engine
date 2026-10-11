@@ -1,7 +1,7 @@
 Aurora Source-Available License
 Version 1.0 (2026)
 
-Copyright (c) 2026 Tanuj. All rights reserved.
+Copyright (c) 2026 Tribhuwan Singh. All rights reserved.
 Original Project: Aurora — Interruptible Voice AI Assistant
 Original Repository: https://github.com/tribhu05/Aurora-Realtime-AI-Orchestration-Engine
 
@@ -9,7 +9,7 @@ Original Repository: https://github.com/tribhu05/Aurora-Realtime-AI-Orchestratio
 PREAMBLE
 ================================================================================
 
-This license is a custom, source-available license created by Tanuj for the
+This license is a custom, source-available license created by Tribhuwan Singh for the
 Aurora project. It is crafted to encourage open learning, inspection,
 experimentation, and community contribution while safeguarding the original
 creator's attribution, moral rights, and brand identity.
@@ -23,7 +23,7 @@ TERMS AND CONDITIONS
 
 1. DEFINITIONS
 
-   - "Author" or "Original Creator" refers to Tanuj, the individual creator and
+   - "Author" or "Original Creator" refers to Tribhuwan Singh, the individual creator and
      copyright holder of the Aurora project.
    - "Software" refers to the computer software, source code, documentation,
      scripts, configuration files, and related assets comprising the Aurora
@@ -61,10 +61,10 @@ TERMS AND CONDITIONS
    the Software or any Derivative Work must strictly adhere to the following:
 
    a. Copyright Retention: The original copyright notice:
-        "Copyright (c) 2026 Tanuj. Original Project: Aurora — Interruptible Voice AI Assistant"
+        "Copyright (c) 2026 Tribhuwan Singh. Original Project: Aurora — Interruptible Voice AI Assistant"
       must be retained intact in the LICENSE file, in all source file headers where
       present, and in prominent documentation (such as README.md).
-   b. Original Creator Credit: You must clearly and conspicuously acknowledge Tanuj
+   b. Original Creator Credit: You must clearly and conspicuously acknowledge Tribhuwan Singh
       as the original creator of Aurora. You must not remove, obscure, or alter any
       acknowledgments or authorship metadata.
    c. Repository Link: When redistributing or publishing substantial portions of
@@ -73,20 +73,20 @@ TERMS AND CONDITIONS
         https://github.com/tribhu05/Aurora-Realtime-AI-Orchestration-Engine
    d. Mandatory Derivative Notice: If you modify the Software, you must include a
       prominent notice in documentation and in modified source files stating:
-        "Based on Aurora, originally created by Tanuj.
+        "Based on Aurora, originally created by Tribhuwan Singh.
          This version has been modified by [Name/Organization]."
    e. Identification of Changes: Modified versions must document substantial
       changes, additions, or deletions made relative to the original Software
       (for example, via a CHANGELOG.md file, commit history, or inline comments).
    f. Separation of Credit: This License distinguishes between:
-      (i)   The underlying Aurora codebase (authored by Tanuj);
+      (i)   The underlying Aurora codebase (authored by Tribhuwan Singh);
       (ii)  Derivative modifications (jointly subject to this License); and
       (iii) Independent Contributions authored by third parties.
       Developers of modified versions are entitled to accurately claim authorial
       credit for their own original contributions, provided they do not claim
       authorship of the underlying Aurora foundation.
    g. Prohibition on False Claims: You shall not falsely claim, imply, or suggest
-      that you or any entity other than Tanuj is the original creator or primary
+      that you or any entity other than Tribhuwan Singh is the original creator or primary
       architect of Aurora.
 
 4. COMMERCIAL USE RESTRICTIONS
@@ -98,7 +98,7 @@ TERMS AND CONDITIONS
       Software or its Derivative Works for commercial purposes (including
       commercial SaaS, enterprise licenses, or paid customer-facing products),
       you must obtain separate prior written permission or an enterprise commercial
-      license agreement directly from Tanuj.
+      license agreement directly from Tribhuwan Singh.
    c. Independent Implementations: Re-implementing public algorithmic ideas,
       unpatented general concepts (such as generic Web Audio mute or LLM tool
       calling), without copying the Software's expressive code or architecture,
@@ -112,7 +112,7 @@ TERMS AND CONDITIONS
    b. Forks and Derivative Names: Public forks and modified projects must use a
       substantively distinct name that prevents consumer confusion. See
       BRANDING.md for comprehensive naming and identity rules.
-   c. No Implied Endorsement: Neither the name "Aurora" nor the name of Tanuj may
+   c. No Implied Endorsement: Neither the name "Aurora" nor the name of Tribhuwan Singh may
       be used to endorse, sponsor, or promote any derivative project or commercial
       offering without specific prior written consent.
 

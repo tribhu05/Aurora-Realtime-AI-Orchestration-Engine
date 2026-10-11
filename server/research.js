@@ -37,6 +37,7 @@ export {
 export {
   formatResearchContextForLLM,
   formatSpokenResearchSummary,
+  synthesizeEvidenceArtifact,
 } from './services/research/citationManager.js';
 
 export { executeAutonomousResearch } from './services/research/researchPipeline.js';

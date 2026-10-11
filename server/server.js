@@ -712,7 +712,12 @@ export function createAuroraServer(options = {}) {
           cost: session.total_cost_usd,
           cap: DEFAULT_SESSION_BUDGET_CAP_USD,
         });
-        replyObj = localFallbackReply(userText, userOverride, combinedResearchContext);
+        replyObj = localFallbackReply(
+          userText,
+          userOverride,
+          combinedResearchContext,
+          researchData
+        );
         degraded = true;
       } else {
         try {
@@ -734,6 +739,7 @@ export function createAuroraServer(options = {}) {
               messages: conversationHistory,
               userOverride,
               researchContext: combinedResearchContext,
+              researchData,
               serpapiKey: incomingSerpApiKey,
               toolsEnabled: effectiveSerpapiEnabled || isAcademicQuery,
               langAnalysis: httpLangAnalysis,
@@ -752,7 +758,12 @@ export function createAuroraServer(options = {}) {
           db.recordTelemetryEvent(sessionId, 'latency_fallback', {
             reason: llmErr.message || 'timeout',
           });
-          replyObj = localFallbackReply(userText, userOverride, combinedResearchContext);
+          replyObj = localFallbackReply(
+            userText,
+            userOverride,
+            combinedResearchContext,
+            researchData
+          );
           degraded = true;
         }
       }
@@ -1827,7 +1838,7 @@ async function handleTurn({
   let degraded = false;
 
   if (forceLocal) {
-    replyObj = localFallbackReply(userText, userOverride, combinedResearchContext);
+    replyObj = localFallbackReply(userText, userOverride, combinedResearchContext, researchData);
     degraded = true;
   } else {
     try {
@@ -1846,6 +1857,7 @@ async function handleTurn({
         signal: controller.signal,
         userOverride,
         researchContext: combinedResearchContext,
+        researchData,
         serpapiKey: serpapiConfig.apiKey,
         toolsEnabled: serpapiConfig.enabled || isAcademicTurnQuery,
         langAnalysis: turnLangAnalysis,
@@ -2064,7 +2076,7 @@ async function handleTurn({
         generation: myGen,
         reason: 'LLM latency threshold exceeded. Gracefully degraded to local inference.',
       });
-      replyObj = localFallbackReply(userText, userOverride, combinedResearchContext);
+      replyObj = localFallbackReply(userText, userOverride, combinedResearchContext, researchData);
       degraded = true;
     }
   }

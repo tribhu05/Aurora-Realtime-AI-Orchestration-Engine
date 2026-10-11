@@ -32,8 +32,8 @@
     "full-duplex",
     "websockets"
   ],
-  "author": "",
-  "license": "MIT",
+  "author": "Tribhuwan Singh <tribhuwansingh5050@gmail.com>",
+  "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.125.0",
     "cors": "^2.8.5",

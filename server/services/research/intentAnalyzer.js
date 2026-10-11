@@ -10,7 +10,7 @@ import { detectGitHubUrl } from '../../github.js';
  * current, or requires external web verification.
  */
 const RESEARCH_TRIGGER_PATTERNS = [
-  /\b(?:latest|recent|currently|current|trending|breaking|today'?s|now)\b/i,
+  /\b(?:latest|recent|currently|current|trending|breaking|today'?s|right\s+now|happening\s+now)\b/i,
   /\b(?:research|look\s*up|check\s*documentation|check\s*docs)\b/i,
   /\b(?:current\s*best\s*practices|best\s*practices\s*in\s*202[4-9])\b/i,
   /\b(?:latest\s*version|current\s*version|latest\s*release|new\s*features\s*in)\b/i,
@@ -19,7 +19,8 @@ const RESEARCH_TRIGGER_PATTERNS = [
   /\b(?:news|current\s*affairs|weather|temperature|forecast|climate)\b/i,
   /\b(?:who\s+is\s+(?:the\s+)?(?:current\s+)?(?:ceo|president|founder|director|prime\s*minister))\b/i,
   /\b(?:ceo|founder|net\s*worth|stock\s*price)\s+of\b/i,
-  /\b(?:search\s*(?:for|the\s*web|online|google)?)\b/i,
+  /\b(?:search\s+(?:the\s+web|online|google|internet))\b/i,
+  /\bsearch\s+for\s+(?!binary|linear|depth|breadth)/i,
   /\b(?:tell\s+me\s+about\s+(?:this\s+)?(?:repo|repository))\b/i,
   /\b(?:sources?|citations?|references?|papers?|studies|literature)\b/i,
   /\b(?:what\s+happened\s+(?:to|with|in))\b/i,
@@ -44,6 +45,8 @@ const TIMELESS_PATTERNS = [
   /^(?:write|compose|generate)\s+(?:a\s+)?(?:poem|story|song|haiku|joke|fiction)/i,
   /^explain\s+what\s+(?:a\s+)?(?:javascript\s+function|function|http\s+request|express\s+middleware)\s+is/i,
   /^explain\s+(?:recursion|gravity|general\s+relativity|binary\s+search)\.?$/i,
+  /^(?:write|implement|code|generate|show)\s+(?:a\s+)?(?:binary|linear)\s+search\b/i,
+  /^(?:now\s+)?(?:write|implement|code|show\s+me)\s+(?:the\s+)?(?:python|javascript|typescript|c\+\+|cpp|java|go|rust)\s+code\b/i,
 ];
 
 /**

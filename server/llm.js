@@ -15,6 +15,7 @@ import {
   isAcademicResearchQuery,
   fetchWebpageContent,
   extractReadableContent,
+  synthesizeEvidenceArtifact,
 } from './research.js';
 import { fetchGitHubRepoDetails } from './github.js';
 
@@ -297,6 +298,7 @@ export async function getAssistantReply({
   userOverride,
   onChunk,
   researchContext = null,
+  researchData = null,
   toolsEnabled = true,
   serpapiKey = null,
   toolExecutor = null,
@@ -317,7 +319,7 @@ export async function getAssistantReply({
           .trim()
       : '';
   if (!cleanApiKey) {
-    const fallback = localFallbackReply(messages, userOverride, researchContext);
+    const fallback = localFallbackReply(messages, userOverride, researchContext, researchData);
     if (typeof onChunk === 'function' && fallback && fallback.content) {
       onChunk(fallback.content);
     }
@@ -541,20 +543,16 @@ export async function getAssistantReply({
       // If Turn 2 returned empty text, ground directly from toolResult
       if (!rawText && toolResult) {
         if (
-          toolName === 'web_search' &&
+          (toolName === 'web_search' || toolName === 'search_research_papers') &&
           Array.isArray(toolResult.results) &&
           toolResult.results.length > 0
         ) {
-          const topSources = toolResult.results
-            .map((r, i) => `${i + 1}. **${r.title}** (${r.url})\n   ${r.snippet}`)
-            .join('\n\n');
-          const header =
-            langAnalysis.responseLanguage === 'hi'
-              ? `"${toolResult.query}" के लिए नवीनतम खोज परिणाम:`
-              : langAnalysis.responseLanguage === 'hinglish'
-                ? `"${toolResult.query}" ke liye latest search results:`
-                : `Here are the latest search results for "${toolResult.query}":`;
-          rawText = `${header}\n\n${topSources}`;
+          const artifact = synthesizeEvidenceArtifact(toolResult.query || userQuery, toolResult, {
+            lang: langAnalysis.responseLanguage,
+          });
+          if (artifact) {
+            rawText = JSON.stringify(artifact);
+          }
         }
       }
     } else {
@@ -739,7 +737,12 @@ export function parseStructuredResponse(
 }
 
 // --- Local fallback so the app works seamlessly out of the box ---
-export function localFallbackReply(messagesOrQuery, userOverride = null, researchContext = null) {
+export function localFallbackReply(
+  messagesOrQuery,
+  userOverride = null,
+  researchContext = null,
+  researchData = null
+) {
   const messages = Array.isArray(messagesOrQuery)
     ? messagesOrQuery
     : [{ role: 'user', content: String(messagesOrQuery || '') }];
@@ -801,6 +804,16 @@ export function localFallbackReply(messagesOrQuery, userOverride = null, researc
         content: visual,
       },
     });
+  }
+
+  // --- Live Research & SerpApi Grounded Evidence Synthesis ---
+  if (researchData || researchContext) {
+    const artifact = synthesizeEvidenceArtifact(userQuery, researchData || researchContext, {
+      lang,
+    });
+    if (artifact) {
+      return finalize(artifact);
+    }
   }
 
   // --- Recursion Concept Handling ---
@@ -1541,18 +1554,6 @@ print("Index of 23:", binary_search(nums, 23))  # 5`,
       visualResponse: {
         type: 'text',
         content: 'Why did the AI cross the road? To avoid the latency on the other side.',
-      },
-    });
-  }
-
-  if (researchContext) {
-    return finalize({
-      responseMode: 'HYBRID',
-      spokenResponse:
-        'I checked current web documentation and summarized the details in the workspace.',
-      visualResponse: {
-        type: 'markdown',
-        content: `### Live Web Research Findings\n\n${researchContext}`,
       },
     });
   }
