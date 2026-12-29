@@ -1,4 +1,3 @@
-import sys
 
 content = '''import dotenv from "dotenv";
 dotenv.config();
@@ -20,7 +19,7 @@ export async function getAIResponse(userMessage, conversationHistory = []) {
       max_tokens: 1024,
       messages: messages,
     });
-    
+
     return {
       success: true,
       answer: response.content[0].text,
